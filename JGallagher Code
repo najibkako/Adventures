@@ -1,0 +1,59 @@
+//#include <Arduino.h>?
+//#include <WiFi.h>?
+
+String PlayerName;
+int PlayerLevel;
+
+void startup() {
+    Serial.begin(115200);
+    
+    Prefs.begin("PlayerData", false);
+
+    PlayerName = Prefs.GetString("PlayerName", "DefaultPlayer");
+    PlayerLevel = Prefs.GetInt("PlayerLevel", 1);
+
+    if (PlayerName == "DefaultPlayer") {
+        Serial.println("No player data found. Setting default values.");
+    } else {
+        Serial.println("Player data loaded successfully.");
+    }
+
+    Serial.print('... Welcome back, ');
+    Serial.print(PlayerName);
+    Serial.print('! Your current level is: ');
+    Serial.println(PlayerLevel);
+
+    ShowTasks();
+    ShowMenu();
+}
+
+void loop() {
+    if (Serial.available() > 0) {
+        char choice = Serial.read(0;
+        
+        while (Serial.availabe() > 0) {
+            Serial.read(); // Clear the buffer
+        })
+
+        if (choice == '1') {
+            ShowBountyBoard();
+        } else if (choice == '2') {
+            runPvE();
+        } else if (choice == '3') {
+            runPvP();
+        } else if (choice == '4') {
+            runRaids();
+        } else {
+            Serial.println("Invalid choice. Please enter 1, 2, 3, or 4.");
+        }
+
+        if (choice == '1' || choice == '2' || choice == '3' || choice == '4')
+        {
+            ShowMenu(); // Show the menu again after completing the task
+        }
+}
+
+//void daily/weeklytasks BOUNTY BOARD
+//void pvE
+//void pve
+//void Raids
